@@ -42,7 +42,7 @@ final class DungeonManager {
                 Material.SOUL_LANTERN, Material.CRYING_OBSIDIAN, Material.MOSSY_STONE_BRICK_STAIRS, Material.VINE),
         new Palette(Material.BLACKSTONE, Material.POLISHED_BLACKSTONE_BRICKS, Material.POLISHED_BLACKSTONE,
                 Material.CHISELED_POLISHED_BLACKSTONE, Material.BASALT, Material.BLACKSTONE_WALL,
-                Material.LANTERN, Material.MAGMA_BLOCK, Material.BLACKSTONE_STAIRS, Material.CHAIN),
+                Material.LANTERN, Material.MAGMA_BLOCK, Material.BLACKSTONE_STAIRS, Material.IRON_BARS),
         new Palette(Material.DEEPSLATE_BRICKS, Material.POLISHED_DEEPSLATE, Material.DEEPSLATE_TILES,
                 Material.CHISELED_DEEPSLATE, Material.DEEPSLATE_BRICKS, Material.DEEPSLATE_BRICK_WALL,
                 Material.SOUL_LANTERN, Material.AMETHYST_BLOCK, Material.DEEPSLATE_BRICK_STAIRS, Material.AMETHYST_CLUSTER)
@@ -200,7 +200,7 @@ final class DungeonManager {
     private void placeLight(Location at) {
         set(at, palette.light());
         if (palette.light() == Material.LANTERN || palette.light() == Material.SOUL_LANTERN) {
-            set(at.clone().add(0, 1, 0), palette.decoration() == Material.CHAIN ? Material.CHAIN : palette.wallTrim());
+            set(at.clone().add(0, 1, 0), palette.decoration() == Material.IRON_BARS ? Material.IRON_BARS : palette.wallTrim());
         }
     }
 
