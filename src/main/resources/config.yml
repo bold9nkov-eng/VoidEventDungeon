@@ -1,0 +1,84 @@
+# VoidEventDungeon — Paper 1.21.11 / Java 21
+schedule:
+  enabled: true
+  timezone: Europe/Moscow
+  earliest-hour: 11
+  latest-hour: 23
+  duration-seconds: 420
+  world: world
+  search-radius: 5000
+  min-y: -20
+  max-y: 25
+  min-distance-from-spawn: 700
+  daily-seed-salt: "VoidMain-Dungeon"
+generation:
+  room-count-min: 8
+  room-count-max: 12
+  room-size-min: 11
+  room-size-max: 17
+  room-height: 7
+  corridor-width: 5
+  chest-min: 6
+  chest-max: 10
+  restore-terrain-after-event: true
+  max-blocks: 50000
+  protect-radius: 90
+  randomize-connections: true
+  layouts: [FORK, LOOP, CROSS, WINGS, MAZE, DEPTHS, CITADEL]
+styles:
+  daily-no-repeat: true
+  rotation: [TRIAL, MEDIEVAL, ANCIENT, NETHER, ARCANE]
+pvp:
+  random-per-event: true
+  enabled-chance-percent: 50
+players:
+  teleport-random-room: true
+  restore-inventory-on-death: true
+  keep-loot-on-survival: true
+  return-on-disconnect: true
+  block-ender-pearl: true
+  block-teleport-out: true
+  temporary-block-seconds: 10
+mobs:
+  spawn-throughout-dungeon: true
+  strength-multiplier: 1.5
+  health-multiplier: 1.25
+  patrol-count-min: 2
+  patrol-count-max: 4
+  trap-zombies:
+    count: 4
+    scale: 1.5
+    damage-multiplier: 1.5
+    health-multiplier: 1.0
+    leather-armor: true
+loot:
+  chest-count-affects-quality: true
+  legendary-mace-chance-per-chest: 0.012
+  mace:
+    enabled: true
+    name: "<gradient:#ff3bd4:#8b5cff><bold>Небесный раскол</bold></gradient>"
+    lore:
+      - "<gray>Легендарные 3 удара, которые</gray>"
+      - "<gray>подбросят тебя в самое небо.</gray>"
+      - "<dark_purple>Особый артефакт VoidMain</dark_purple>"
+    wind-burst-level: 10
+    unbreaking-level: 3
+    anvil-only-repair: true
+    repair-requires-two: true
+telegram:
+  enabled: true
+  interval-minutes: 30
+  url: "https://t.me/Wertysmpserver"
+  reward-voidcoin: 5
+  message: "<gradient:#8b5cff:#e6d7ff><bold>VoidMain</bold></gradient> <gray>— подписывайся на Telegram и получи 5 VoidCoin!</gray> <click:open_url:'https://t.me/Wertysmpserver'><underlined><aqua>[ПЕРЕЙТИ В TELEGRAM]</aqua></underlined></click>"
+messages:
+  prefix: "<gradient:#8b5cff:#d9c8ff><bold>VOID DUNGEON</bold></gradient> <dark_gray>»</dark_gray> "
+  announce-title: "<gradient:#8b5cff:#f3eaff><bold>ИВЕНТОВЫЙ ДАНЖ</bold></gradient>"
+  announce-subtitle: "<gray>Древнее подземелье пробудилось...</gray>"
+  announce-chat: "<gradient:#8b5cff:#e6d7ff><bold>ИВЕНТОВЫЙ ДАНЖ ПОЯВИЛСЯ!</bold></gradient> <gray>Исследуй его, пока не поздно.</gray> <yellow>Введи <white>/event</white>, чтобы телепортироваться!</yellow>"
+  pvp-on: "<red>Внимание: PvP в этом данже РАЗРЕШЕНО.</red>"
+  pvp-off: "<green>Внимание: PvP в этом данже ЗАПРЕЩЕНО.</green>"
+  ended: "<gray>Ивент завершён! Все участники возвращены на спавн.</gray>"
+  no-event: "<red>Сейчас ивентовый данж не активен.</red>"
+  joined: "<green>Ты вошёл в ивентовый данж. Исследуй его!</green>"
+  admin-created: "<green>Данж создан.</green>"
