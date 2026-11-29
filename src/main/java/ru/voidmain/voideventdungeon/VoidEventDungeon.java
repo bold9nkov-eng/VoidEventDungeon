@@ -40,7 +40,8 @@ public final class VoidEventDungeon extends JavaPlugin implements Listener, TabC
         if (active) endEvent();
     }
 
-    private boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
             if (!(sender instanceof Player player)) { sender.sendMessage("Only players can join."); return true; }
             join(player);
