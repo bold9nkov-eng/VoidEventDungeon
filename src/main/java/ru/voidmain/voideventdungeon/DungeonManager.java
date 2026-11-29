@@ -28,24 +28,24 @@ final class DungeonManager {
 
     private record Palette(Material wall, Material wallTrim, Material floor, Material floorTrim,
                            Material ceiling, Material pillar, Material light, Material accent,
-                           Material stair, Material decoration) {}
+                           Material stair, Material decoration, Material door) {}
 
     private static final Palette[] PALETTES = {
         new Palette(Material.TUFF_BRICKS, Material.POLISHED_TUFF, Material.POLISHED_TUFF,
                 Material.CHISELED_TUFF, Material.TUFF, Material.TUFF_BRICK_WALL,
-                Material.SOUL_LANTERN, Material.COPPER_BLOCK, Material.TUFF_BRICK_STAIRS, Material.COPPER_GRATE),
+                Material.SOUL_LANTERN, Material.COPPER_BLOCK, Material.TUFF_BRICK_STAIRS, Material.COPPER_GRATE, Material.OAK_DOOR),
         new Palette(Material.STONE_BRICKS, Material.CRACKED_STONE_BRICKS, Material.POLISHED_ANDESITE,
                 Material.CHISELED_STONE_BRICKS, Material.STONE_BRICKS, Material.STONE_BRICK_WALL,
-                Material.LANTERN, Material.MOSSY_STONE_BRICKS, Material.STONE_BRICK_STAIRS, Material.IRON_BARS),
+                Material.LANTERN, Material.MOSSY_STONE_BRICKS, Material.STONE_BRICK_STAIRS, Material.IRON_BARS, Material.SPRUCE_DOOR),
         new Palette(Material.MOSSY_STONE_BRICKS, Material.MOSS_BLOCK, Material.MOSSY_COBBLESTONE,
                 Material.MOSSY_STONE_BRICKS, Material.COBBLESTONE, Material.MOSSY_COBBLESTONE_WALL,
-                Material.SOUL_LANTERN, Material.CRYING_OBSIDIAN, Material.MOSSY_STONE_BRICK_STAIRS, Material.VINE),
+                Material.SOUL_LANTERN, Material.CRYING_OBSIDIAN, Material.MOSSY_STONE_BRICK_STAIRS, Material.VINE, Material.DARK_OAK_DOOR),
         new Palette(Material.BLACKSTONE, Material.POLISHED_BLACKSTONE_BRICKS, Material.POLISHED_BLACKSTONE,
                 Material.CHISELED_POLISHED_BLACKSTONE, Material.BASALT, Material.BLACKSTONE_WALL,
-                Material.LANTERN, Material.MAGMA_BLOCK, Material.BLACKSTONE_STAIRS, Material.IRON_BARS),
+                Material.LANTERN, Material.MAGMA_BLOCK, Material.BLACKSTONE_STAIRS, Material.IRON_BARS, Material.CRIMSON_DOOR),
         new Palette(Material.DEEPSLATE_BRICKS, Material.POLISHED_DEEPSLATE, Material.DEEPSLATE_TILES,
                 Material.CHISELED_DEEPSLATE, Material.DEEPSLATE_BRICKS, Material.DEEPSLATE_BRICK_WALL,
-                Material.SOUL_LANTERN, Material.AMETHYST_BLOCK, Material.DEEPSLATE_BRICK_STAIRS, Material.AMETHYST_CLUSTER)
+                Material.SOUL_LANTERN, Material.AMETHYST_BLOCK, Material.DEEPSLATE_BRICK_STAIRS, Material.AMETHYST_CLUSTER, Material.WARPED_DOOR)
     };
 
     private static final String[] STYLE_NAMES = {"TRIAL", "MEDIEVAL", "ANCIENT", "NETHER", "ARCANE"};
@@ -236,13 +236,14 @@ final class DungeonManager {
         set(c.clone().add(0, 4, 0), palette.light());
 
         // A distinct architectural feature in every room.
-        int type = rooms.size() % 6;
+        int type = rooms.size() % 7;
         switch (type) {
             case 1 -> buildStairFeature(c);
             case 2 -> buildPillarHall(c);
             case 3 -> buildAltar(c);
             case 4 -> buildLibrary(c);
             case 5 -> buildArchFeature(c);
+            case 6 -> buildDoorRoom(c);
             default -> buildFloorPattern(c);
         }
     }
@@ -314,6 +315,24 @@ final class DungeonManager {
         }
         set(c.clone().add(0, 5, 0), palette.accent());
         placeLight(c.clone().add(0, 3, 0));
+    }
+
+    private void buildDoorRoom(Location c) {
+        // A real two-block-high door set into an interior partition.
+        for (int x = -4; x <= 4; x++) {
+            if (x == 0) continue;
+            for (int y = 0; y <= 3; y++) set(c.clone().add(x, y, 2), y == 3 ? palette.wallTrim() : palette.wall());
+        }
+        String key = palette.door().getKey().getKey();
+        setData(c.clone().add(0, 0, 2), "minecraft:" + key
+                + "[facing=north,half=lower,hinge=left,open=false,powered=false]");
+        setData(c.clone().add(0, 1, 2), "minecraft:" + key
+                + "[facing=north,half=upper,hinge=left,open=false,powered=false]");
+        for (int x : new int[]{-4, 4}) {
+            for (int y = 0; y <= 4; y++) set(c.clone().add(x, y, 2), palette.pillar());
+            placeLight(c.clone().add(x, 3, 1));
+        }
+        set(c.clone().add(0, 4, 2), palette.accent());
     }
 
     private void carveCorridor(Location a, Location b) {
