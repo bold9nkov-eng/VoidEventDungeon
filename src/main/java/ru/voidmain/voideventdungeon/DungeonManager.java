@@ -84,8 +84,8 @@ final class DungeonManager {
         long day = LocalDate.now(zone()).toEpochDay();
         int styleIndex = Math.floorMod((int) day, PALETTES.length);
         int layoutIndex = Math.floorMod((int) day, LAYOUT_NODES.length);
-        styleName = STYLE_NAMES[styleIndex];
-        layoutName = "LAYOUT_" + (layoutIndex + 1);
+        styleName = STYLE_LABELS[styleIndex];
+        layoutName = "Планировка " + (layoutIndex + 1) + "/7";
         palette = PALETTES[styleIndex];
 
         int[][] nodes = LAYOUT_NODES[layoutIndex];
