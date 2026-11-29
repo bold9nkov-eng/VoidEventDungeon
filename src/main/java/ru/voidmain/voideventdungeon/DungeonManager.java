@@ -100,6 +100,13 @@ final class DungeonManager {
             rooms.add(room);
         }
 
+        for (int[] edge : edges) {
+            if (edge[0] < rooms.size() && edge[1] < rooms.size()
+                    && !safeCorridor(rooms.get(edge[0]), rooms.get(edge[1]))) {
+                restore();
+                return false;
+            }
+        }
         for (Location room : rooms) buildRoom(room, 7);
         for (int[] edge : edges) {
             if (edge[0] < rooms.size() && edge[1] < rooms.size()) carveCorridor(rooms.get(edge[0]), rooms.get(edge[1]));
@@ -118,9 +125,52 @@ final class DungeonManager {
         for (int x = -r - 2; x <= r + 2; x++) for (int z = -r - 2; z <= r + 2; z++) {
             for (int y = -1; y <= h; y++) {
                 Material m = w.getBlockAt(c.getBlockX()+x, c.getBlockY()+y, c.getBlockZ()+z).getType();
-                if (m == Material.BEDROCK || m == Material.WATER || m == Material.LAVA
-                        || m == Material.END_PORTAL || m == Material.END_PORTAL_FRAME
-                        || m == Material.NETHER_PORTAL || m == Material.SPAWNER) return false;
+                if (!isNaturalTerrain(m)) return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean isNaturalTerrain(Material material) {
+        if (material.isAir()) return true;
+        String name = material.name();
+        if (name.endsWith("_ORE")) return true;
+        return name.equals("STONE") || name.equals("DEEPSLATE") || name.equals("TUFF")
+                || name.equals("ANDESITE") || name.equals("DIORITE") || name.equals("GRANITE")
+                || name.equals("DIRT") || name.equals("COARSE_DIRT") || name.equals("ROOTED_DIRT")
+                || name.equals("GRAVEL") || name.equals("CLAY") || name.equals("CALCITE")
+                || name.equals("DRIPSTONE_BLOCK") || name.equals("POINTED_DRIPSTONE")
+                || name.equals("SAND") || name.equals("RED_SAND") || name.equals("SANDSTONE")
+                || name.equals("RED_SANDSTONE") || name.equals("MUD") || name.equals("PACKED_MUD")
+                || name.equals("MUDDY_MANGROVE_ROOTS") || name.equals("SNOW_BLOCK");
+    }
+
+    private boolean safeCorridor(Location a, Location b) {
+        int ax = a.getBlockX(), az = a.getBlockZ();
+        int bx = b.getBlockX(), bz = b.getBlockZ();
+        int dx = Integer.compare(bx, ax), dz = Integer.compare(bz, az);
+        int x = ax + (dx != 0 ? dx * 7 : 0);
+        int z = az + (dx == 0 && dz != 0 ? dz * 7 : 0);
+        int endX = bx - (dz == 0 && dx != 0 ? dx * 7 : 0);
+        int endZ = bz - (dz != 0 ? dz * 7 : 0);
+        while (x != endX) {
+            if (!safeTunnelColumn(x, z, true, a.getBlockY())) return false;
+            x += Integer.compare(endX, x);
+        }
+        while (z != endZ) {
+            if (!safeTunnelColumn(x, z, false, a.getBlockY())) return false;
+            z += Integer.compare(endZ, z);
+        }
+        return safeTunnelColumn(endX, endZ, true, a.getBlockY());
+    }
+
+    private boolean safeTunnelColumn(int x, int z, boolean alongX, int y) {
+        World world = center.getWorld();
+        for (int width = -2; width <= 2; width++) {
+            int bx = x + (alongX ? 0 : width);
+            int bz = z + (alongX ? width : 0);
+            for (int dy = -1; dy <= 3; dy++) {
+                if (!isNaturalTerrain(world.getBlockAt(bx, y + dy, bz).getType())) return false;
             }
         }
         return true;
