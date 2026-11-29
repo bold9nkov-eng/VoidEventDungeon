@@ -1,0 +1,14 @@
+name: VoidEventDungeon
+version: 1.0.0
+main: ru.voidmain.voideventdungeon.VoidEventDungeon
+api-version: '1.21'
+author: VoidMain
+description: Daily underground exploration dungeon event for VoidMain
+commands:
+  event:
+    description: Join the active VoidMain dungeon event
+    usage: /event [admin subcommand]
+    aliases: [vdungeon]
+permissions:
+  voideventdungeon.admin:
+    default: op
