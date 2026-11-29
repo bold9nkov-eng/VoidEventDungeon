@@ -89,6 +89,9 @@ public final class VoidEventDungeon extends JavaPlugin implements Listener, TabC
                     "<light_purple>Ивентовый данж появился! Используй /event</light_purple>")));
             p.playSound(p.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 0.8f);
         });
+        Bukkit.broadcast(mm.deserialize("<dark_gray>Стиль данжа: <light_purple>" + dungeon.getStyleName()
+                + "</light_purple> <dark_gray>|</dark_gray> Планировка: <light_purple>" + dungeon.getLayoutName()
+                + "</light_purple> <dark_gray>|</dark_gray> Сундуков: <gold>" + dungeon.getChestCount() + "</gold>"));
         getConfig().set("internal.last-pvp", pvp);
         saveConfig();
         endTask = Bukkit.getScheduler().runTaskLater(this, this::endEvent, duration * 20L);
