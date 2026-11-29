@@ -267,19 +267,25 @@ final class DungeonManager {
     }
 
     private void carveCorridor(Location a, Location b) {
-        int x = a.getBlockX(), z = a.getBlockZ();
-        int tx = b.getBlockX(), tz = b.getBlockZ();
+        int ax = a.getBlockX(), az = a.getBlockZ();
+        int bx = b.getBlockX(), bz = b.getBlockZ();
+        int dx = Integer.compare(bx, ax), dz = Integer.compare(bz, az);
+        // Start and finish at the room walls, not through the room centres.
+        int x = ax + (dx != 0 ? dx * 7 : 0);
+        int z = az + (dx == 0 && dz != 0 ? dz * 7 : 0);
+        int endX = bx - (dz == 0 && dx != 0 ? dx * 7 : 0);
+        int endZ = bz - (dz != 0 ? dz * 7 : 0);
         int y = a.getBlockY();
-        // Wide 3x3 passage: three blocks of clear width and three blocks of headroom.
-        while (x != tx) {
+
+        while (x != endX) {
             carveTunnel(x, z, y, true);
-            x += Integer.compare(tx, x);
+            x += Integer.compare(endX, x);
         }
-        while (z != tz) {
+        while (z != endZ) {
             carveTunnel(x, z, y, false);
-            z += Integer.compare(tz, z);
+            z += Integer.compare(endZ, z);
         }
-        carveTunnel(tx, tz, y, true);
+        carveTunnel(endX, endZ, y, true);
     }
 
     private void carveTunnel(int x, int z, int y, boolean alongX) {
@@ -298,11 +304,15 @@ final class DungeonManager {
             int bz = z + (alongX ? side : 0);
             for (int dy = 0; dy <= 2; dy++) set(new Location(world, bx, y + dy, bz), palette.wall());
         }
-        // Raised trim at regular intervals makes the passage feel built, not excavated.
-        if (Math.floorMod(x + z, 6) == 0) {
-            int bx = x + (alongX ? 0 : 1);
-            int bz = z + (alongX ? 1 : 0);
-            set(new Location(world, bx, y + 3, bz), palette.wallTrim());
+        // Wall torches every few blocks; the 3x3 walking clearance stays unobstructed.
+        if (Math.floorMod(x + z, 9) == 0) {
+            if (alongX) {
+                setData(new Location(world, x, y + 2, z - 2), "minecraft:wall_torch[facing=south]");
+                setData(new Location(world, x, y + 2, z + 2), "minecraft:wall_torch[facing=north]");
+            } else {
+                setData(new Location(world, x - 2, y + 2, z), "minecraft:wall_torch[facing=east]");
+                setData(new Location(world, x + 2, y + 2, z), "minecraft:wall_torch[facing=west]");
+            }
         }
     }
 
